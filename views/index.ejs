@@ -1,0 +1,68 @@
+<%- include("partials/header.ejs") %>
+
+    <h2 class="typewriter">Welcome to your dashboard!</h2><br />
+
+    <div class="flex-col dash-container">
+        <div class="flex-row my-5">
+            <div id="create-new-post" class="flex-col shaded-background-2">
+                <h4> Create a New Post</h4>
+
+                <form action=" /submit" method="POST" class="post-entry">
+                    <input type="text" name="postTitle" placeholder="Title" required>
+
+                    <textarea type="text" name="postBody" placeholder="Body content of post . . ." rows="15"></textarea>
+
+                    <button type="submit" value="POST">Post
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-box-arrow-in-right" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M6 3.5a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-2a.5.5 0 0 0-1 0v2A1.5 1.5 0 0 0 6.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-8A1.5 1.5 0 0 0 5 3.5v2a.5.5 0 0 0 1 0z" />
+                            <path fill-rule="evenodd"
+                                d="M11.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H1.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+            <div id="previous-posts" class="flex-col">
+                <div class="shaded-background-2">
+                    <h4> Previous Posts</h4>
+                    <% if (locals.posts) { const numPosts=Object.keys(posts).length; %>
+                        <p><strong>Current number of posts:
+                                <%= numPosts %>
+                            </strong></p>
+                        <% } else { %>
+                            <p>
+                                <strong>Waiting for your first post...</strong>
+                            </p>
+                            <% } %>
+                                <div class="button-container">
+                                    <a href="/view"><button>View</button></a>
+
+                                    <a href="/edit"><button>Edit/Delete</button></a>
+                                </div>
+                </div>
+                <img class="my-10" src="/images/blogger.png" alt="Image of a woman blogging" width="200">
+            </div>
+
+        </div>
+    </div>
+
+    <div id="previous-post-list" class=" post-previous mx-10 my-5">
+        <h2>Your Posts:</h2>
+        <% if(locals.posts) { %>
+            <ul>
+                <% for(let title in posts){ %>
+                    <li>
+                        <%= title %>
+                            <p>
+                                <%= posts[title] %>
+                            </p>
+                    </li><br />
+
+                    <% } %>
+            </ul>
+            <% }; %>
+    </div>
+
+    <%- include(`partials/footer.ejs`) %>
