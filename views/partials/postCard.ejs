@@ -1,7 +1,21 @@
-<article class="card post-card">
-    <h3 class="post-card__title"><%= post.title %></h3>
-    <time class="post-card__date" datetime="<%= post.createdAt.toISOString() %>">
-        <%= post.createdAt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) %>
-    </time>
-    <p class="post-card__body<%= locals.truncate ? ' post-card__body--clamp' : '' %>"><%= post.body %></p>
+<article class="card post-card<%= post.images.length ? ' post-card--has-image' : '' %>">
+    <% if (post.images.length) { %>
+        <img class="post-card__image" src="/uploads/<%= post.images[0].filename %>" alt="" loading="lazy">
+    <% } %>
+    <h3 class="post-card__title">
+        <a href="/posts/<%= post.id %>" class="stretched-link"><%= post.title %></a>
+    </h3>
+    <p class="post-meta">
+        <time datetime="<%= new Date(post.created_at).toISOString() %>"><%= formatDate(post.created_at) %></time>
+        <span aria-hidden="true">·</span>
+        <span><%= readingTime(post.body) %></span>
+        <% if (post.images.length > 1) { %>
+            <span aria-hidden="true">·</span>
+            <span><%= post.images.length %> photos</span>
+        <% } %>
+    </p>
+    <p class="post-card__excerpt"><%= excerpt(post.body) %></p>
+    <% if (post.tags.length) { %>
+        <%- include("tagList.ejs", { tags: post.tags }) %>
+    <% } %>
 </article>

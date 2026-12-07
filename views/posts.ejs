@@ -1,0 +1,76 @@
+<%- include("partials/header.ejs") %>
+
+<%
+    const isRecipes = tag && tag.slug === "recipes";
+    const heading = isRecipes ? "Check out these recipes:" : tag ? `Posts tagged #${tag.name}` : "Check out all the posts.";
+    const firstShown = total ? (page - 1) * perPage + 1 : 0;
+    const lastShown = Math.min(page * perPage, total);
+%>
+
+<section class="page-intro">
+    <h1 class="typewriter"><%= heading %></h1>
+    <% if (tag) { %>
+        <p class="lede"><a class="text-link" href="/posts">&larr; All posts</a></p>
+    <% } %>
+</section>
+
+<form class="toolbar card" action="<%= basePath %>" method="GET" role="search">
+    <div class="field toolbar__search">
+        <label for="q" class="visually-hidden">Search posts</label>
+        <input type="search" id="q" name="q" value="<%= search %>" placeholder="<%= tag ? `Search #${tag.name}` : 'Search posts' %>">
+    </div>
+    <div class="field toolbar__sort">
+        <label for="sort" class="visually-hidden">Sort by</label>
+        <select id="sort" name="sort" data-autosubmit>
+            <% for (const [value, option] of Object.entries(sortOptions)) { %>
+                <option value="<%= value %>" <%= value === sort ? "selected" : "" %>><%= option.label %></option>
+            <% } %>
+        </select>
+    </div>
+    <button type="submit" class="btn btn--primary">Search</button>
+</form>
+
+<% if (tags.length) { %>
+    <nav class="tag-filter" aria-label="Filter by tag">
+        <a class="tag <%= !tag ? 'is-active' : '' %>" href="/posts" <%- !tag ? 'aria-current="page"' : '' %>>All</a>
+        <% tags.forEach(t => { const active = tag && tag.slug === t.slug; %>
+            <a class="tag <%= active ? 'is-active' : '' %>" href="/tags/<%= t.slug %>" <%- active ? 'aria-current="page"' : '' %>>
+                #<%= t.name %> <span class="tag__count"><%= t.count %></span>
+            </a>
+        <% }) %>
+    </nav>
+<% } %>
+
+<p class="results-summary" role="status">
+    <% if (total) { %>
+        Showing <%= firstShown %>–<%= lastShown %> of <%= total %> <%= total === 1 ? "post" : "posts" %><% if (search) { %> matching “<strong><%= search %></strong>”<% } %>.
+    <% } %>
+    <% if (search) { %>
+        <a class="text-link" href="<%= pageUrl({ q: '', page: 1 }) %>">Clear search</a>
+    <% } %>
+</p>
+
+<% if (posts.length) { %>
+    <div class="post-grid">
+        <% posts.forEach(post => { %>
+            <%- include("partials/postCard.ejs", { post }) %>
+        <% }) %>
+    </div>
+
+    <%- include("partials/pagination.ejs") %>
+<% } else { %>
+    <div class="card empty-state">
+        <% if (search) { %>
+            <h2 class="card__title">No matches</h2>
+            <p>No posts match “<%= search %>”. Try a different word, or clear the search.</p>
+        <% } else { %>
+            <h2 class="card__title">No posts yet</h2>
+            <p>Once you publish something from the dashboard, it will appear here.</p>
+            <div class="button-row button-row--center">
+                <a class="btn btn--primary" href="/">Write a post</a>
+            </div>
+        <% } %>
+    </div>
+<% } %>
+
+<%- include("partials/footer.ejs") %>

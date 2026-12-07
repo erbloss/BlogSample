@@ -1,0 +1,107 @@
+<%
+    // Expects: action, submitLabel, values, errors, existingTags; optional: cancelUrl, post (when editing)
+    const fieldError = (name, hintId = "") => {
+        const describedBy = [hintId, errors[name] ? `${name}-error` : ""].filter(Boolean).join(" ");
+        return [
+            errors[name] ? 'aria-invalid="true"' : "",
+            describedBy ? `aria-describedby="${describedBy}"` : ""
+        ].join(" ");
+    };
+
+    // Recommended tags first, then any other tags already in use
+    const suggestions = [...recommendedTags];
+    existingTags.forEach(t => {
+        if (!suggestions.some(s => slugify(s) === t.slug)) suggestions.push(t.name);
+    });
+
+    const existingImages = locals.post ? post.images : [];
+    const removeIds = values.removeImageIds || [];
+%>
+<form action="<%= action %>" method="POST" enctype="multipart/form-data" class="form" novalidate>
+    <% if (Object.keys(errors).length) { %>
+        <div class="form-alert" role="alert">Please fix the highlighted fields below.</div>
+    <% } %>
+
+    <div class="field">
+        <label for="postTitle">Title</label>
+        <input type="text" id="postTitle" name="postTitle" value="<%= values.title || '' %>"
+            placeholder="Give your post a title" maxlength="120" required <%- fieldError("title") %>>
+        <% if (errors.title) { %><p class="field-error" id="title-error"><%= errors.title %></p><% } %>
+    </div>
+
+    <div class="field">
+        <label for="postBody">Content</label>
+        <textarea id="postBody" name="postBody" placeholder="What's on your mind?"
+            rows="10" required <%- fieldError("body") %>><%= values.body || '' %></textarea>
+        <% if (errors.body) { %><p class="field-error" id="body-error"><%= errors.body %></p><% } %>
+    </div>
+
+    <div class="field">
+        <label for="postLink">Link to another site <span class="optional">(optional)</span></label>
+        <input type="url" id="postLink" name="postLink" value="<%= values.linkUrl || '' %>"
+            placeholder="https://example.com" inputmode="url" autocomplete="url" <%- fieldError("link", "link-hint") %>>
+        <p class="field-hint" id="link-hint">Shown as a button at the end of your post.</p>
+        <% if (errors.link) { %><p class="field-error" id="link-error"><%= errors.link %></p><% } %>
+    </div>
+
+    <div class="field">
+        <label for="postTags">Tags <span class="optional">(optional)</span></label>
+        <input type="text" id="postTags" name="postTags" value="<%= values.tags || '' %>"
+            placeholder="e.g. Travel, Family" aria-describedby="tags-hint" autocomplete="off">
+        <p class="field-hint" id="tags-hint">Separate tags with commas, or pick from the suggestions.</p>
+        <div class="tag-suggestions" data-tag-suggestions hidden>
+            <span class="tag-suggestions__label" id="suggested-label">Suggested:</span>
+            <ul class="tag-list" aria-labelledby="suggested-label">
+                <% suggestions.forEach(name => { %>
+                    <li>
+                        <button type="button" class="tag tag--suggestion" data-tag="<%= name %>" aria-pressed="false">
+                            <span aria-hidden="true">+</span> <%= name %>
+                        </button>
+                    </li>
+                <% }) %>
+            </ul>
+        </div>
+    </div>
+
+    <fieldset class="field image-field">
+        <legend>Images <span class="optional">(optional, up to <%= maxImages %>)</span></legend>
+
+        <% if (existingImages.length) { %>
+            <ul class="image-grid image-grid--editable">
+                <% existingImages.forEach((img, i) => { const removing = removeIds.includes(img.id); %>
+                    <li class="image-tile">
+                        <img src="/uploads/<%= img.filename %>" alt="Image <%= i + 1 %> currently on this post" loading="lazy">
+                        <label class="image-tile__remove">
+                            <input type="checkbox" name="removeImages" value="<%= img.id %>" data-remove-image <%= removing ? "checked" : "" %>>
+                            Remove
+                        </label>
+                    </li>
+                <% }) %>
+            </ul>
+        <% } %>
+
+        <label for="postImages" class="file-drop">
+            <span class="file-drop__title">Choose images</span>
+            <span class="file-drop__hint" id="images-hint">JPG, PNG, GIF or WebP, up to <%= maxImageMb %> MB each.</span>
+        </label>
+        <input type="file" id="postImages" name="postImages" class="file-drop__input" multiple
+            accept="image/jpeg,image/png,image/gif,image/webp"
+            data-image-input data-max="<%= maxImages %>" data-max-mb="<%= maxImageMb %>" data-existing="<%= existingImages.length %>"
+            <%- fieldError("images", "images-hint images-status") %>>
+        <p class="field-hint" id="images-status" data-image-status aria-live="polite"></p>
+        <ul class="image-grid" data-image-preview></ul>
+        <% if (errors.images) { %><p class="field-error" id="images-error"><%= errors.images %></p><% } %>
+    </fieldset>
+
+    <div class="button-row">
+        <button type="submit" class="btn btn--primary">
+            <%= submitLabel %>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                <path fill-rule="evenodd" d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8" />
+            </svg>
+        </button>
+        <% if (locals.cancelUrl) { %>
+            <a class="btn btn--ghost" href="<%= cancelUrl %>">Cancel</a>
+        <% } %>
+    </div>
+</form>

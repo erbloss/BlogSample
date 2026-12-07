@@ -1,0 +1,12 @@
+<%- include("partials/header.ejs") %>
+
+<div class="card empty-state">
+    <h1 class="card__title"><%= heading %></h1>
+    <p><%= message %></p>
+    <div class="button-row button-row--center">
+        <a class="btn btn--primary" href="/">Back to dashboard</a>
+        <a class="btn btn--ghost" href="/posts">All posts</a>
+    </div>
+</div>
+
+<%- include("partials/footer.ejs") %>

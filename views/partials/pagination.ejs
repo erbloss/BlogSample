@@ -1,0 +1,35 @@
+<% if (totalPages > 1) { %>
+    <nav class="pagination" aria-label="Pages">
+        <% if (page > 1) { %>
+            <a class="pagination__step" href="<%= pageUrl({ page: page - 1 }) %>" rel="prev">&larr; Previous</a>
+        <% } else { %>
+            <span class="pagination__step is-disabled" aria-hidden="true">&larr; Previous</span>
+        <% } %>
+
+        <ol class="pagination__pages">
+            <% for (let n = 1; n <= totalPages; n++) { %>
+                <% // Show the first, last and nearby pages, with "…" for gaps
+                   const nearby = n === 1 || n === totalPages || Math.abs(n - page) <= 1;
+                   const gapBefore = n === page - 2 && n > 1;
+                   const gapAfter = n === page + 2 && n < totalPages; %>
+                <% if (nearby) { %>
+                    <li>
+                        <% if (n === page) { %>
+                            <span class="pagination__page is-current" aria-current="page"><%= n %></span>
+                        <% } else { %>
+                            <a class="pagination__page" href="<%= pageUrl({ page: n }) %>" aria-label="Page <%= n %>"><%= n %></a>
+                        <% } %>
+                    </li>
+                <% } else if (gapBefore || gapAfter) { %>
+                    <li><span class="pagination__gap" aria-hidden="true">…</span></li>
+                <% } %>
+            <% } %>
+        </ol>
+
+        <% if (page < totalPages) { %>
+            <a class="pagination__step" href="<%= pageUrl({ page: page + 1 }) %>" rel="next">Next &rarr;</a>
+        <% } else { %>
+            <span class="pagination__step is-disabled" aria-hidden="true">Next &rarr;</span>
+        <% } %>
+    </nav>
+<% } %>

@@ -1,0 +1,16 @@
+<%- include("partials/header.ejs") %>
+
+<div class="narrow">
+    <a class="text-link back-link" href="/posts/<%= post.id %>">&larr; Back to post</a>
+
+    <section class="card" aria-labelledby="edit-heading">
+        <h1 id="edit-heading" class="card__title article__title">Edit post</h1>
+        <%- include("partials/postForm.ejs", {
+            action: `/posts/${post.id}`,
+            submitLabel: "Save changes",
+            cancelUrl: `/posts/${post.id}`
+        }) %>
+    </section>
+</div>
+
+<%- include("partials/footer.ejs") %>

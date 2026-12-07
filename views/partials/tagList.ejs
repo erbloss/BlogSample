@@ -1,0 +1,5 @@
+<ul class="tag-list" aria-label="Tags">
+    <% tags.forEach(tag => { %>
+        <li><a class="tag" href="/tags/<%= tag.slug %>">#<%= tag.name %></a></li>
+    <% }) %>
+</ul>

@@ -1,0 +1,42 @@
+<%- include("partials/header.ejs") %>
+
+<section class="page-intro">
+    <h1 class="typewriter">Edit or delete posts here.</h1>
+</section>
+
+<% if (posts.length) { %>
+    <ul class="card manage-list">
+        <% posts.forEach(post => { %>
+            <li class="manage-list__item">
+                <div class="manage-list__info">
+                    <a class="manage-list__title" href="/posts/<%= post.id %>"><%= post.title %></a>
+                    <p class="post-meta">
+                        <%= formatDate(post.created_at) %>
+                        <% if (wasEdited(post)) { %> · Updated <%= formatDate(post.updated_at) %><% } %>
+                    </p>
+                </div>
+                <div class="manage-list__actions">
+                    <a class="btn btn--secondary btn--small" href="/posts/<%= post.id %>/edit"
+                        aria-label="Edit “<%= post.title %>”">Edit</a>
+                    <form action="/posts/<%= post.id %>/delete" method="POST"
+                        data-confirm="Delete “<%= post.title %>”? This can't be undone.">
+                        <button type="submit" class="btn btn--danger btn--small"
+                            aria-label="Delete “<%= post.title %>”">Delete</button>
+                    </form>
+                </div>
+            </li>
+        <% }) %>
+    </ul>
+
+    <%- include("partials/pagination.ejs") %>
+<% } else { %>
+    <div class="card empty-state">
+        <h2 class="card__title">No posts to manage</h2>
+        <p>Posts you publish will be listed here so you can edit or delete them.</p>
+        <div class="button-row button-row--center">
+            <a class="btn btn--primary" href="/">Write a post</a>
+        </div>
+    </div>
+<% } %>
+
+<%- include("partials/footer.ejs") %>

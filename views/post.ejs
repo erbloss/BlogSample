@@ -1,0 +1,79 @@
+<%- include("partials/header.ejs") %>
+
+<article class="article">
+    <a class="text-link back-link" href="/posts">&larr; All posts</a>
+
+    <header class="article__header">
+        <h1 class="article__title"><%= post.title %></h1>
+        <p class="post-meta">
+            <time datetime="<%= new Date(post.created_at).toISOString() %>"><%= formatDate(post.created_at) %></time>
+            <span aria-hidden="true">·</span>
+            <span><%= readingTime(post.body) %></span>
+            <% if (wasEdited(post)) { %>
+                <span aria-hidden="true">·</span>
+                <span>Updated <time datetime="<%= new Date(post.updated_at).toISOString() %>"><%= formatDate(post.updated_at) %></time></span>
+            <% } %>
+        </p>
+        <% if (post.tags.length) { %>
+            <%- include("partials/tagList.ejs", { tags: post.tags }) %>
+        <% } %>
+    </header>
+
+    <div class="card article__body">
+        <%- formatBody(post.body) %>
+    </div>
+
+    <% if (post.images.length) { %>
+        <ul class="gallery gallery--<%= Math.min(post.images.length, 3) %>" aria-label="Images">
+            <% post.images.forEach((img, i) => { %>
+                <li>
+                    <a href="/uploads/<%= img.filename %>" target="_blank" rel="noopener"
+                        aria-label="Open image <%= i + 1 %> full size (opens in a new tab)">
+                        <img src="/uploads/<%= img.filename %>" alt="Image <%= i + 1 %> of <%= post.images.length %> from “<%= post.title %>”" loading="lazy">
+                    </a>
+                </li>
+            <% }) %>
+        </ul>
+    <% } %>
+
+    <% if (post.link_url) { const linkHost = new URL(post.link_url).hostname.replace(/^www\./, ""); %>
+        <a class="card link-card" href="<%= post.link_url %>" target="_blank" rel="noopener noreferrer">
+            <svg class="link-card__icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/>
+                <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"/>
+            </svg>
+            <span class="link-card__text">
+                <span class="link-card__label">Visit link <span class="visually-hidden">(opens in a new tab)</span></span>
+                <span class="link-card__host"><%= linkHost %></span>
+            </span>
+            <span class="link-card__arrow" aria-hidden="true">&#8599;</span>
+        </a>
+    <% } %>
+
+    <div class="button-row article__actions">
+        <a class="btn btn--secondary" href="/posts/<%= post.id %>/edit">Edit post</a>
+        <form action="/posts/<%= post.id %>/delete" method="POST"
+            data-confirm="Delete “<%= post.title %>”? This can't be undone.">
+            <button type="submit" class="btn btn--danger">Delete</button>
+        </form>
+    </div>
+
+    <% if (older || newer) { %>
+        <nav class="post-nav" aria-label="More posts">
+            <% if (older) { %>
+                <a class="card post-nav__link" href="/posts/<%= older.id %>" rel="prev">
+                    <span class="post-nav__label">&larr; Previous post</span>
+                    <span class="post-nav__title"><%= older.title %></span>
+                </a>
+            <% } else { %><span></span><% } %>
+            <% if (newer) { %>
+                <a class="card post-nav__link post-nav__link--next" href="/posts/<%= newer.id %>" rel="next">
+                    <span class="post-nav__label">Next post &rarr;</span>
+                    <span class="post-nav__title"><%= newer.title %></span>
+                </a>
+            <% } %>
+        </nav>
+    <% } %>
+</article>
+
+<%- include("partials/footer.ejs") %>

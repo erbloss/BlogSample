@@ -17,10 +17,14 @@
 </head>
 
 <%
+    const path = currentPath;
     const navLinks = [
-        { href: "/", label: "Home" },
-        { href: "/bio", label: "Bio" },
-        { href: "/recipes", label: "Recipes" }
+        { href: "/", label: "Home", active: path === "/" },
+        {
+            href: "/posts", label: "Posts",
+            active: path.startsWith("/posts") || path.startsWith("/tags/") || path === "/manage"
+        },
+        { href: "/bio", label: "Bio", active: path === "/bio" }
     ];
 %>
 
@@ -32,7 +36,7 @@
             <a class="brand" href="/"><%= siteName %></a>
 
             <nav class="topnav" aria-label="Main">
-                <% navLinks.forEach(link => { const isActive = currentPath === link.href; %>
+                <% navLinks.forEach(link => { const isActive = link.active; %>
                     <a href="<%= link.href %>" class="<%= isActive ? 'active' : '' %>"
                         <%- isActive ? 'aria-current="page"' : '' %>><%= link.label %></a>
                 <% }) %>
@@ -41,3 +45,6 @@
     </header>
 
     <main id="main" class="page">
+        <% if (locals.notice) { %>
+            <div class="notice" role="status"><%= notice %></div>
+        <% } %>
