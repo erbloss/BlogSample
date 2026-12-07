@@ -21,12 +21,18 @@ document.querySelectorAll("[data-tag-suggestions]").forEach((box) => {
     const key = (text) => text.trim().toLowerCase();
     const currentTags = () => input.value.split(",").map((t) => t.trim()).filter(Boolean);
 
+    const max = Number(box.dataset.max);
+
     function sync() {
-        const chosen = currentTags().map(key);
+        const chosen = [...new Set(currentTags().map(key))];
+        const full = chosen.length >= max;
         buttons.forEach((btn) => {
             const on = chosen.includes(key(btn.dataset.tag));
             btn.setAttribute("aria-pressed", String(on));
             btn.querySelector("span").textContent = on ? "✓" : "+";
+            // At the limit, chosen tags can still be removed but no more can be added
+            btn.disabled = full && !on;
+            btn.title = btn.disabled ? `A post can have up to ${max} tags` : "";
         });
     }
 

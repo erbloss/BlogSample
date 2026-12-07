@@ -45,11 +45,12 @@
     </div>
 
     <div class="field">
-        <label for="postTags">Tags <span class="optional">(optional)</span></label>
+        <label for="postTags">Tags <span class="optional">(optional, up to <%= MAX_TAGS %>)</span></label>
         <input type="text" id="postTags" name="postTags" value="<%= values.tags || '' %>"
-            placeholder="e.g. Travel, Family" aria-describedby="tags-hint" autocomplete="off">
+            placeholder="e.g. Travel, Family" autocomplete="off" <%- fieldError("tags", "tags-hint") %>>
         <p class="field-hint" id="tags-hint">Separate tags with commas, or pick from the suggestions.</p>
-        <div class="tag-suggestions" data-tag-suggestions hidden>
+        <% if (errors.tags) { %><p class="field-error" id="tags-error"><%= errors.tags %></p><% } %>
+        <div class="tag-suggestions" data-tag-suggestions data-max="<%= MAX_TAGS %>" hidden>
             <span class="tag-suggestions__label" id="suggested-label">Suggested:</span>
             <ul class="tag-list" aria-labelledby="suggested-label">
                 <% suggestions.forEach(name => { %>

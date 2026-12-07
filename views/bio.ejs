@@ -1,18 +1,36 @@
 <%- include("partials/header.ejs", { pageTitle: "Bio" }) %>
 
-<section class="page-intro">
-    <h1 class="typewriter">Hi! I'm the writer of this blog.</h1>
-</section>
+    <section class="page-intro">
+        <h1 class="typewriter">Hi! I'm the creator of this site</h1>
 
-<div class="card bio">
-    <img class="bio__photo" src="/images/philly.png" alt="My dog, a smiling, seal-like pup" width="160" height="160">
-    <div class="bio__text">
-        <p>
-            I hope you find this site interesting and informative. I built it for my personal portfolio to
-            show my skills with Node.js, Express, HTML, CSS and EJS.
-        </p>
-        <p>Here's a cute picture of my dog instead of me!</p>
+    </section>
+
+    <div class="card bio">
+        <img class="bio__photo" src="/images/philly.png" alt="My dog, a smiling, seal-like pup" width="160"
+            height="160">
+        <div class="bio__text">
+            <p>
+                I have a background in computer science, and what I love most is building web apps that
+                are genuinely useful: things people can open, click through and actually get something done with.
+                This blog started as a portfolio project and grew into a full app with posts, tags, image
+                uploads, search and a daily writing prompt.
+            </p>
+
+            <p>The tools I learned and used to build this site:</p>
+            <ul class="tag-list bio__tools" aria-label="Tools used to build this site">
+                <li><span class="tag">HTML</span></li>
+                <li><span class="tag">CSS</span></li>
+                <li><span class="tag">JavaScript</span></li>
+                <li><span class="tag">Node.js</span></li>
+                <li><span class="tag">Express</span></li>
+                <li><span class="tag">EJS</span></li>
+                <li><span class="tag">PostgreSQL</span></li>
+                <li><span class="tag">Multer</span></li>
+                <li><span class="tag">Claude API</span></li>
+                <li><span class="tag">Git &amp; GitHub</span></li>
+            </ul>
+            <p>And since this is my corner of the internet, here's a cute picture of my dog instead of me!</p>
+        </div>
     </div>
-</div>
 
-<%- include("partials/footer.ejs") %>
+    <%- include("partials/footer.ejs") %>

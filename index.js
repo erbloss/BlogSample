@@ -84,6 +84,10 @@ function validatePost(req) {
     if (!values.title) errors.title = "Please add a title.";
     else if (values.title.length > 120) errors.title = "Titles can be up to 120 characters.";
     if (!values.body) errors.body = "Please write something before publishing.";
+    const tagCount = format.parseTags(values.tags, Infinity).length;
+    if (tagCount > format.MAX_TAGS) {
+        errors.tags = `A post can have up to ${format.MAX_TAGS} tags. You entered ${tagCount}.`;
+    }
     if (values.linkUrl) {
         const link = normalizeLink(values.linkUrl);
         if (link) values.linkUrl = link;
