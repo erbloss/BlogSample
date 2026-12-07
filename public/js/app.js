@@ -46,6 +46,43 @@ document.querySelectorAll("[data-tag-suggestions]").forEach((box) => {
     sync();
 });
 
+// DAILY WRITING PROMPT -----------------------------------------------
+document.querySelectorAll("[data-daily-prompt]").forEach(async (card) => {
+    const textEl = card.querySelector("[data-prompt-text]");
+    const sourceEl = card.querySelector("[data-prompt-source]");
+    const useButton = card.querySelector("[data-use-prompt]");
+    const body = document.getElementById("postBody");
+    useButton.hidden = false;
+
+    // "Write about this" starts the post with the prompt (only if nothing's written yet)
+    useButton.addEventListener("click", () => {
+        if (!body) return;
+        if (!body.value.trim()) {
+            body.value = `Today's prompt: ${textEl.textContent.trim()}\n\n`;
+        }
+        body.focus();
+        body.setSelectionRange(body.value.length, body.value.length);
+        body.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    if (!card.hasAttribute("data-pending")) return;
+
+    // Claude is still writing today's prompt: wait for it
+    try {
+        const response = await fetch("/api/daily-prompt");
+        if (!response.ok) throw new Error(response.statusText);
+        const prompt = await response.json();
+        textEl.textContent = prompt.text;
+        sourceEl.textContent = prompt.source === "claude" ? "Written by Claude" : "From the prompt library";
+        useButton.disabled = false;
+    } catch {
+        textEl.textContent = "Today's prompt couldn't be loaded. Try refreshing the page.";
+    } finally {
+        card.removeAttribute("aria-busy");
+        card.removeAttribute("data-pending");
+    }
+});
+
 // IMAGE PICKER -------------------------------------------------------
 // Shows previews of chosen images and warns early about too many or too-large files
 document.querySelectorAll("[data-image-input]").forEach((input) => {

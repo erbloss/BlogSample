@@ -264,10 +264,6 @@ img {
     padding: var(--space-6);
 }
 
-.card--muted {
-    background: var(--color-surface-muted);
-}
-
 .card__title {
     margin-bottom: var(--space-4);
 }
@@ -470,8 +466,47 @@ textarea:focus {
     align-items: start;
 }
 
-.stats {
-    text-align: center;
+.dashboard__side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    min-width: 0;
+}
+
+/* Dashboard cards: one shared look (top border, corner glow, eyebrow label) */
+.card--feature {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle 240px at 100% 0%, var(--color-accent-soft), transparent 100%),
+        var(--color-surface);
+    border-top: 4px solid var(--color-primary);
+}
+
+.card__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-olive);
+}
+
+.card__eyebrow svg {
+    flex-shrink: 0;
+    color: var(--color-accent-ink);
+}
+
+.card--feature .card__title {
+    margin-bottom: var(--space-4);
+}
+
+/* Your posts */
+.stats__figure {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
 }
 
 .stats__number {
@@ -484,7 +519,6 @@ textarea:focus {
 
 .stats__label,
 .stats__empty {
-    margin-top: var(--space-2);
     color: var(--color-text-muted);
 }
 
@@ -496,7 +530,44 @@ textarea:focus {
 .stats__illustration {
     display: block;
     margin: var(--space-5) auto 0;
-    width: 180px;
+    width: 150px;
+}
+
+/* Daily writing prompt */
+.daily-prompt__text {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: 1.55;
+    color: var(--color-text);
+}
+
+.daily-prompt__loading {
+    color: var(--color-text-muted);
+    animation: pulse 1.4s ease-in-out infinite;
+}
+
+.daily-prompt__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+}
+
+.daily-prompt__source {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.45; }
 }
 
 /* Post cards */

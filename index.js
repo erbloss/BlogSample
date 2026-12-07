@@ -6,6 +6,7 @@ import {
     createPost, updatePost, deletePost, getTag, listTags
 } from "./lib/posts.js";
 import { handleUpload, removeImageFiles, MAX_IMAGES, MAX_IMAGE_MB } from "./lib/uploads.js";
+import { peekDailyPrompt, getDailyPrompt } from "./lib/dailyPrompt.js";
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -100,9 +101,14 @@ function imageReselectNote(req, errors) {
 }
 
 async function renderDashboard(res, { status = 200, values = {}, errors = {} } = {}) {
-    const [total, recent, tags] = await Promise.all([countPosts(), listPosts({ perPage: 3 }), listTags()]);
+    const [total, recent, tags, dailyPrompt] = await Promise.all([
+        countPosts(), listPosts({ perPage: 3 }), listTags(), peekDailyPrompt()
+    ]);
+    // Don't make the page wait for Claude: start writing today's prompt,
+    // and the page's script fetches it from /api/daily-prompt
+    if (!dailyPrompt) getDailyPrompt().catch((err) => console.error("Daily prompt:", err.message));
     res.status(status).render("index.ejs", {
-        total, recentPosts: recent.posts, existingTags: tags, values, errors
+        total, recentPosts: recent.posts, existingTags: tags, values, errors, dailyPrompt
     });
 }
 
@@ -156,6 +162,11 @@ async function renderPostList(req, res, tag = null) {
 
 // Dashboard
 app.get("/", (req, res) => renderDashboard(res));
+
+// Today's writing prompt as JSON (waits for Claude if it's still being written)
+app.get("/api/daily-prompt", async (req, res) => {
+    res.set("Cache-Control", "no-store").json(await getDailyPrompt());
+});
 
 app.get("/bio", (req, res) => {
     res.render("bio.ejs");
@@ -297,4 +308,6 @@ app.use((err, req, res, next) => {
 
 app.listen(port, () => {
     console.log(`Listening on http://localhost:${port}`);
+    // Have today's prompt ready before the first visit (does nothing if it's already saved)
+    getDailyPrompt().catch((err) => console.error("Daily prompt:", err.message));
 });

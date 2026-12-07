@@ -37,3 +37,10 @@ CREATE TABLE IF NOT EXISTS post_images (
 );
 
 CREATE INDEX IF NOT EXISTS post_images_post_id_idx ON post_images (post_id, position);
+
+-- One AI-generated writing prompt per day, shown on the dashboard
+CREATE TABLE IF NOT EXISTS daily_prompts (
+    prompt_date  DATE PRIMARY KEY,
+    prompt       TEXT NOT NULL,
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

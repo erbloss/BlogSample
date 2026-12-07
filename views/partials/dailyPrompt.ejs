@@ -1,0 +1,31 @@
+<%
+    // dailyPrompt is { text, source, date } when ready, or null while Claude is still writing it
+    const ready = Boolean(dailyPrompt);
+    const sourceNote = (source) => source === "claude" ? "Written by Claude" : "From the prompt library";
+%>
+<section class="card card--feature daily-prompt" aria-labelledby="daily-prompt-heading"
+    data-daily-prompt <%- ready ? "" : 'data-pending aria-busy="true"' %>>
+    <p class="card__eyebrow">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 0a1 1 0 0 1 1 1v5.268l4.562-2.634a1 1 0 1 1 1 1.732L10 8l4.562 2.634a1 1 0 1 1-1 1.732L9 9.732V15a1 1 0 1 1-2 0V9.732l-4.562 2.634a1 1 0 1 1-1-1.732L6 8 1.438 5.366a1 1 0 0 1 1-1.732L7 6.268V1a1 1 0 0 1 1-1"/>
+        </svg>
+        <span><%= new Date().toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" }) %></span>
+    </p>
+    <h2 id="daily-prompt-heading" class="card__title">Today's writing prompt</h2>
+
+    <p class="daily-prompt__text" data-prompt-text aria-live="polite">
+        <% if (ready) { %>
+            <%= dailyPrompt.text %>
+        <% } else { %>
+            <span class="daily-prompt__loading">Thinking up today's prompt…</span>
+        <% } %>
+    </p>
+
+    <div class="daily-prompt__footer">
+        <%# Hidden until the page script runs, since the button needs it %>
+        <button type="button" class="btn btn--secondary btn--small" data-use-prompt hidden <%= ready ? "" : "disabled" %>>
+            Write about this
+        </button>
+        <span class="daily-prompt__source" data-prompt-source><%= ready ? sourceNote(dailyPrompt.source) : "" %></span>
+    </div>
+</section>

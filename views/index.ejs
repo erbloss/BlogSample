@@ -1,47 +1,75 @@
 <%- include("partials/header.ejs", { pageTitle: "Dashboard" }) %>
 
-<section class="page-intro">
-    <h1 class="typewriter">Welcome to your dashboard!</h1>
-    <p class="lede">Write something new, or look back at what you've posted.</p>
-</section>
-
-<div class="dashboard">
-    <section class="card" aria-labelledby="create-heading">
-        <h2 id="create-heading" class="card__title">Create a new post</h2>
-        <%- include("partials/postForm.ejs", { action: "/posts", submitLabel: "Publish" }) %>
+    <section class="page-intro">
+        <h1 class="typewriter">Welcome to your dashboard!</h1>
+        <p class="lede">Write something new, or look back at what you've posted.</p>
     </section>
 
-    <aside class="card card--muted stats" aria-labelledby="stats-heading">
-        <h2 id="stats-heading" class="card__title">Your posts</h2>
+    <div class="dashboard">
+        <section class="card card--feature" aria-labelledby="create-heading">
+            <p class="card__eyebrow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"
+                    aria-hidden="true">
+                    <path
+                        d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325" />
+                </svg>
+                <span>Share something new</span>
+            </p>
+            <h2 id="create-heading" class="card__title">Create a new post</h2>
+            <%- include("partials/postForm.ejs", { action: "/posts" , submitLabel: "Publish" }) %>
+        </section>
 
-        <% if (total) { %>
-            <p class="stats__number"><%= total %></p>
-            <p class="stats__label"><%= total === 1 ? "post published" : "posts published" %></p>
-        <% } else { %>
-            <p class="stats__empty">Nothing here yet. Your first post will show up here.</p>
+        <div class="dashboard__side">
+            <%- include("partials/dailyPrompt.ejs") %>
+
+                <aside class="card card--feature stats" aria-labelledby="stats-heading">
+                    <p class="card__eyebrow">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            viewBox="0 0 16 16" aria-hidden="true">
+                            <path
+                                d="M0 2a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v7.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 1 12.5V5a1 1 0 0 1-1-1zm2 3v7.5A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5V5zm13-3H1v2h14zM5 7.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5" />
+                        </svg>
+                        <span>At a glance</span>
+                    </p>
+                    <h2 id="stats-heading" class="card__title">Your posts</h2>
+
+                    <% if (total) { %>
+                        <p class="stats__figure">
+                            <span class="stats__number">
+                                <%= total %>
+                            </span>
+                            <span class="stats__label">
+                                <%= total===1 ? "post published" : "posts published" %>
+                            </span>
+                        </p>
+                        <% } else { %>
+                            <p class="stats__empty">Nothing here yet. Your first post will show up here.</p>
+                            <% } %>
+
+                                <div class="button-row">
+                                    <a class="btn btn--secondary" href="/posts">Browse posts</a>
+                                    <a class="btn btn--ghost" href="/manage">Edit or delete</a>
+                                </div>
+
+                                <img class="stats__illustration" src="/images/blogger.png" alt="" width="150"
+                                    height="152">
+                </aside>
+
+        </div>
+    </div>
+
+    <% if (recentPosts.length) { %>
+        <section class="section" aria-labelledby="recent-heading">
+            <div class="section__header">
+                <h2 id="recent-heading">Recent posts</h2>
+                <a class="text-link" href="/posts">See all <%= total %> &rarr;</a>
+            </div>
+            <div class="post-grid">
+                <% recentPosts.forEach(post=> { %>
+                    <%- include("partials/postCard.ejs", { post }) %>
+                        <% }) %>
+            </div>
+        </section>
         <% } %>
 
-        <div class="button-row">
-            <a class="btn btn--secondary" href="/posts">Browse posts</a>
-            <a class="btn btn--ghost" href="/manage">Edit or delete</a>
-        </div>
-
-        <img class="stats__illustration" src="/images/blogger.png" alt="" width="180" height="182">
-    </aside>
-</div>
-
-<% if (recentPosts.length) { %>
-    <section class="section" aria-labelledby="recent-heading">
-        <div class="section__header">
-            <h2 id="recent-heading">Recent posts</h2>
-            <a class="text-link" href="/posts">See all <%= total %> &rarr;</a>
-        </div>
-        <div class="post-grid">
-            <% recentPosts.forEach(post => { %>
-                <%- include("partials/postCard.ejs", { post }) %>
-            <% }) %>
-        </div>
-    </section>
-<% } %>
-
-<%- include("partials/footer.ejs") %>
+            <%- include("partials/footer.ejs") %>
