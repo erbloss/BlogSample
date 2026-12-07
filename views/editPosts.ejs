@@ -1,14 +1,16 @@
-<%- include("partials/header.ejs") %>
-    <div class="container">
+<%- include("partials/header.ejs", { pageTitle: "Edit posts" }) %>
 
-        <h2 class="typewriter">
-            Edit or delete posts here.
-        </h2>
-        <div class="flex-row">
-            <!-- Show posts available to edit -->
-            <p>If I were to incorporate a database, previous posts would display here so that the user could edit their
-                work. They could also delete a post all together should they choose.</p>
-        </div>
+<section class="page-intro">
+    <h1 class="typewriter">Edit or delete posts here.</h1>
+</section>
 
+<div class="card empty-state">
+    <h2 class="card__title">Coming soon</h2>
+    <p>Once a database is connected, your previous posts will be listed here so you can edit them or delete them altogether.</p>
+    <div class="button-row button-row--center">
+        <a class="btn btn--secondary" href="/view">View posts</a>
+        <a class="btn btn--ghost" href="/">Back to dashboard</a>
     </div>
-    <%- include("partials/footer.ejs") %>
+</div>
+
+<%- include("partials/footer.ejs") %>

@@ -1,17 +1,18 @@
-<%- include("partials/header.ejs") %>
-    <div class="container">
+<%- include("partials/header.ejs", { pageTitle: "Bio" }) %>
 
-        <h2 class="typewriter">
-            Hi! I'm the writer of this blog.
-        </h2>
-        <div class="flex-row">
-            <p>
-                I hope you find this site interesting and informative. It was created for my personal portfolio to
-                showcase skills with Node.js, Express, HTML, CSS, and EJS. Here's a cute picture of my dog instead of
-                me!
-            </p>
-            <img class="profile-pic" src="/images/philly.png" alt="Image of adorable smiling seal-dog">
-        </div>
+<section class="page-intro">
+    <h1 class="typewriter">Hi! I'm the writer of this blog.</h1>
+</section>
 
+<div class="card bio">
+    <img class="bio__photo" src="/images/philly.png" alt="My dog, a smiling, seal-like pup" width="160" height="160">
+    <div class="bio__text">
+        <p>
+            I hope you find this site interesting and informative. I built it for my personal portfolio to
+            show my skills with Node.js, Express, HTML, CSS and EJS.
+        </p>
+        <p>Here's a cute picture of my dog instead of me!</p>
     </div>
-    <%- include("partials/footer.ejs") %>
+</div>
+
+<%- include("partials/footer.ejs") %>

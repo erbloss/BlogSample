@@ -4,26 +4,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link href="./styles/main.css" rel="stylesheet">
+    <meta name="description" content="A personal blog built with Node.js, Express and EJS.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Quicksand:wght@300&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap"
         rel="stylesheet">
+    <link href="/styles/main.css" rel="stylesheet">
 
-    <title>Blog Web Application</title>
+    <title><%= locals.pageTitle ? `${pageTitle} · ${siteName}` : siteName %></title>
 </head>
 
-<section class="header-section">
-    <h1>Blog Title Here</h1>
-
-    <div class="topnav">
-        <a class="active" href="/">Home</a>
-        <a href="/bio">Bio</a>
-        <a href="/recipes">Recipes</a>
-</section>
+<%
+    const navLinks = [
+        { href: "/", label: "Home" },
+        { href: "/bio", label: "Bio" },
+        { href: "/recipes", label: "Recipes" }
+    ];
+%>
 
 <body>
-    <main>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="/"><%= siteName %></a>
+
+            <nav class="topnav" aria-label="Main">
+                <% navLinks.forEach(link => { const isActive = currentPath === link.href; %>
+                    <a href="<%= link.href %>" class="<%= isActive ? 'active' : '' %>"
+                        <%- isActive ? 'aria-current="page"' : '' %>><%= link.label %></a>
+                <% }) %>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="page">
